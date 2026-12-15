@@ -1,1 +1,457 @@
 
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Golu Dai Brain Test</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: #050505;
+
+  color: #ff7900;
+
+  font-family: Arial, sans-serif;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 20px;
+
+}
+
+.container {
+
+  width: 100%;
+
+  max-width: 500px;
+
+}
+
+h1 {
+
+  font-size: 30px;
+
+  text-shadow: 0 0 15px #ff7900;
+
+}
+
+#question {
+
+  font-size: 23px;
+
+  line-height: 1.5;
+
+  margin: 35px 0;
+
+}
+
+.buttons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 15px;
+
+}
+
+button {
+
+  background: transparent;
+
+  color: #ff7900;
+
+  border: 2px solid #ff7900;
+
+  border-radius: 12px;
+
+  padding: 13px 25px;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+button:hover {
+
+  background: #ff7900;
+
+  color: black;
+
+  box-shadow: 0 0 18px #ff7900;
+
+}
+
+.vanish {
+
+  animation: vanish 0.65s forwards;
+
+  pointer-events: none;
+
+}
+
+@keyframes vanish {
+
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+
+  50% { transform: scale(1.15) rotate(8deg); opacity: 0.7; }
+
+  100% { transform: scale(0) rotate(-25deg); opacity: 0; }
+
+}
+
+#message {
+
+  min-height: 30px;
+
+  margin-top: 25px;
+
+  font-size: 18px;
+
+}
+
+.progress-area {
+
+  margin-top: 45px;
+
+}
+
+.progress-bar {
+
+  width: 100%;
+
+  height: 12px;
+
+  background: #292929;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+}
+
+#progress {
+
+  height: 100%;
+
+  width: 0%;
+
+  background: #ff7900;
+
+  border-radius: 20px;
+
+  transition: width 0.5s;
+
+}
+
+#percent {
+
+  display: block;
+
+  margin-top: 10px;
+
+  font-size: 14px;
+
+}
+
+.restart {
+
+  margin-top: 25px;
+
+  display: none;
+
+}
+
+.red {
+
+  color: #ff3030;
+
+  font-weight: bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🧡 GOLU DAI BRAIN TEST 🧡</h1>
+
+  <div id="question">
+
+    Aayes Mero Vai! Moh Tero Golu Dai.
+
+    Aaja Tero Dai Ley Test Garxa Tero! 😂
+
+  </div>
+
+  <div class="buttons" id="buttons">
+
+    <button onclick="startTest()">Interested 😎</button>
+
+    <button onclick="wrongChoice(this)">Not Interested 🙄</button>
+
+  </div>
+
+  <div id="message"></div>
+
+  <div class="progress-area">
+
+    <div class="progress-bar">
+
+      <div id="progress"></div>
+
+    </div>
+
+    <span id="percent">0%</span>
+
+  </div>
+
+  <button class="restart" id="restart" onclick="restartTest()">
+
+    Restart 🔄
+
+  </button>
+
+</div>
+
+<script>
+
+let step = 0;
+
+let progress = 0;
+
+const question = document.getElementById("question");
+
+const buttons = document.getElementById("buttons");
+
+const message = document.getElementById("message");
+
+const progressBar = document.getElementById("progress");
+
+const percent = document.getElementById("percent");
+
+const restartButton = document.getElementById("restart");
+
+function updateProgress(value) {
+
+  progress = value;
+
+  progressBar.style.width = value + "%";
+
+  percent.textContent = value + "%";
+
+}
+
+function wrongChoice(button, text = "") {
+
+  button.classList.add("vanish");
+
+  message.textContent = text;
+
+  setTimeout(() => {
+
+    button.remove();
+
+    message.textContent = "";
+
+  }, 650);
+
+}
+
+function startTest() {
+
+  step = 1;
+
+  updateProgress(0);
+
+  showStep();
+
+}
+
+function showStep() {
+
+  message.textContent = "";
+
+  buttons.innerHTML = "";
+
+  restartButton.style.display = "none";
+
+  if (step === 1) {
+
+    question.textContent = "Are you single? 👀";
+
+    addButton("Yes 😎", () => {
+
+      updateProgress(30);
+
+      step = 2;
+
+      showStep();
+
+    });
+
+    addButton("No 😏", (btn) => wrongChoice(btn));
+
+  }
+
+  else if (step === 2) {
+
+    question.textContent =
+
+      "Arrey single po hoss xakka sala 😂 La ta, Tero Ex Toxic Ki Cobra Snake Toxic? 🐍";
+
+    addButton("Ex 😂", () => {
+
+      updateProgress(50);
+
+      step = 3;
+
+      showStep();
+
+    });
+
+    addButton("Snake 🐍", (btn) => wrongChoice(btn));
+
+  }
+
+  else if (step === 3) {
+
+    question.textContent = "Ohh! You hate you or you hate your ex? 🤔";
+
+    addButton("Me 🥲", () => {
+
+      message.textContent = "Incorrect answer! 😂 Start again!";
+
+      setTimeout(restartTest, 1500);
+
+    });
+
+    addButton("Ex 😤", () => {
+
+      updateProgress(60);
+
+      step = 4;
+
+      showStep();
+
+    });
+
+  }
+
+  else if (step === 4) {
+
+    question.textContent = "Who's fault in that relationship? 👀";
+
+    addButton("Me 🥲", () => {
+
+      message.innerHTML = '<span class="red">Always me, always me. Fuck you! 😂</span>';
+
+      buttons.innerHTML = "";
+
+      restartButton.style.display = "inline-block";
+
+    });
+
+    addButton("Ex 😤", () => {
+
+      updateProgress(80);
+
+      step = 5;
+
+      showStep();
+
+    });
+
+  }
+
+  else if (step === 5) {
+
+    updateProgress(100);
+
+    question.textContent =
+
+      "Then why you always miss him? It's not your fault and not even any problem. Be happy mero vai!!! ❤️";
+
+    message.textContent = "Your Golu Dai is always cheering for you! 🧡";
+
+    buttons.innerHTML = "";
+
+    restartButton.style.display = "inline-block";
+
+  }
+
+}
+
+function addButton(label, action) {
+
+  const btn = document.createElement("button");
+
+  btn.textContent = label;
+
+  btn.onclick = () => action(btn);
+
+  buttons.appendChild(btn);
+
+}
+
+function restartTest() {
+
+  step = 0;
+
+  updateProgress(0);
+
+  question.textContent =
+
+    "Aayes Mero Vai! Moh Tero Golu Dai. Aaja Tero Dai Ley Test Garxa Tero! 😂";
+
+  message.textContent = "";
+
+  buttons.innerHTML = "";
+
+  restartButton.style.display = "none";
+
+  addButton("Interested 😎", startTest);
+
+  addButton("Not Interested 🙄", (btn) => wrongChoice(btn));
+
+}
+
+</script>
+
+</body>
+
+</html>
